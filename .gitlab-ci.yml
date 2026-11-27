@@ -23,7 +23,7 @@ include:
       scripts-dir: k8s
       prod-space: the-insecure-proxy
       prod-deploy-strategy: auto
-  - component: $CI_SERVER_FQDN/to-be-continuous/docker/gitlab-ci-docker@8
+  - component: $CI_SERVER_FQDN/to-be-continuous/docker/gitlab-ci-docker@9
     inputs:
       build-tool: buildah
       build-args: "--platform linux/amd64 --platform linux/arm64"
