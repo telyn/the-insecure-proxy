@@ -26,7 +26,7 @@ include:
   - component: $CI_SERVER_FQDN/to-be-continuous/docker/gitlab-ci-docker@9
     inputs:
       build-tool: buildah
-      build-args: "--platform linux/amd64 --platform linux/arm64"
+      build-args: "--platform linux/amd64 --platform linux/arm64 --build-arg CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX"
       snapshot-image: "${CI_REGISTRY_IMAGE}:${CI_COMMIT_REF_SLUG}"
       release-image: "${CI_REGISTRY_IMAGE}:latest"
       prod-publish-strategy: auto
@@ -41,8 +41,6 @@ docker-buildah-build:
     - buildah login "$CI_DEPENDENCY_PROXY_SERVER"
         --username "$CI_DEPENDENCY_PROXY_USER"
         --password "$CI_DEPENDENCY_PROXY_PASSWORD"
-  variables:
-    DOCKER_BUILD_CONTEXT_VARIABLES: CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX
 
 build:
   stage: build
