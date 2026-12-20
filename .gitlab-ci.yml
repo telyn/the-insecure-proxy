@@ -19,7 +19,7 @@ include:
   - component: $CI_SERVER_FQDN/to-be-continuous/kubernetes/gitlab-ci-k8s@9
     inputs:
       base-app-name: the-insecure-proxy
-      kubectl-image: docker.io/alpine/k8s:1.32.0
+      kubectl-image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/alpine/k8s:1.32.0
       scripts-dir: k8s
       prod-space: the-insecure-proxy
       prod-deploy-strategy: auto
@@ -36,10 +36,17 @@ include:
 docker-buildah-build:
   tags:
     - buildah
+  before_script:
+    - !reference [.docker-scripts]
+    - buildah login "$CI_DEPENDENCY_PROXY_SERVER"
+        --username "$CI_DEPENDENCY_PROXY_USER"
+        --password "$CI_DEPENDENCY_PROXY_PASSWORD"
+  variables:
+    DOCKER_BUILD_CONTEXT_VARIABLES: CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX
 
 build:
   stage: build
-  image: rust:1.100
+  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/library/rust:1.100
   parallel:
     matrix:
       - ARCH: [amd64, arm64]

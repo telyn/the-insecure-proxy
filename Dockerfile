@@ -1,4 +1,5 @@
-FROM debian:trixie-slim
+ARG CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX=docker.io
+FROM ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/library/debian:trixie-slim
 
 ARG TARGETARCH
 COPY dist/${TARGETARCH}/the-insecure-proxy /usr/local/bin/the-insecure-proxy
