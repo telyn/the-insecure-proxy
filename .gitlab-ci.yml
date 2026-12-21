@@ -62,7 +62,10 @@ build:
     paths:
       - dist/
   cache:
-    key: "build-${ARCH}"
+    key: "cargo-v1-$CI_JOB_NAME_SLUG-protected-$CI_COMMIT_REF_PROTECTED"
     paths:
       - target
-      - .cargo
+      - .cargo/registry/index
+      - .cargo/registry/cache
+      - .cargo/git/db
+    when: on_success
