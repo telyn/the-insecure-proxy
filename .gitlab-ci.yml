@@ -44,7 +44,7 @@ docker-buildah-build:
 
 build:
   stage: build
-  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/library/rust:1.100
+  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/library/rust:1.101
   parallel:
     matrix:
       - ARCH: [amd64, arm64]
